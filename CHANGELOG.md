@@ -13,6 +13,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **changelog:** Bring v0.4.9 / main into develop
 - **image:** Take Debian's fixes for the base image packages
 
+### Documentation
+
+- Clarify provider usage and separate operator service records
+- Connect reference pages to the walkthrough and align locked versions
+- Retain public edge qualification and remove purchasing assumptions
+- Explain provider usage and separate service records
+
+
+### Miscellaneous
+
+- Sync develop for the Debian image security fixes
 
 ### Testing
 
