@@ -52,9 +52,18 @@ old release tags and digests, including the documented
 
 | Component | Current role | Authoritative reference |
 |---|---|---|
-| `python:3.14-slim` | Provider runtime; base image is digest pinned | [Python Dockerfile](python/Dockerfile) |
+| `python:3.14-slim-trixie` | Provider runtime; Debian suite and base digest are explicit | [Python Dockerfile](python/Dockerfile) |
 | `ghcr.io/astral-sh/uv` | Locked Python dependency installation; copied from a digest-pinned image | [Python Dockerfile](python/Dockerfile), [lockfile](python/uv.lock) |
 | Kind node and CAPI controller images | Disposable integration and lifecycle test clusters | [Testing guide](docs/testing.md), [CI configuration](.github/workflows/ci-python.yml) |
+
+The pinned base lags behind `trixie-security`; the Dockerfile runs
+`apt-get upgrade` at build time to take every Debian fix for the packages the
+base ships, and its `DEBIAN_FIXES_AS_OF` build argument reruns that cached step
+on purpose. The package metadata also requires OAuthlib
+4.0.1 or later within major version 4, so an unlocked installation cannot select
+the older affected version. These source constraints do not retroactively fix
+published images. Scan each release platform against a fresh vulnerability
+database and retain the exact image identity and scanner result.
 
 Read exact pins from the corresponding source revision. An offline environment
 must mirror the images and Python artifacts required by that revision; pulling
