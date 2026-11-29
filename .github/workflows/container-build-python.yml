@@ -82,7 +82,7 @@ jobs:
     name: Validate release version calculation
     runs-on: ubuntu-latest
     outputs:
-      major_minor_patch: ${{ steps.gitversion.outputs.MajorMinorPatch }}
+      major_minor_patch: ${{ steps.gitversion.outputs.majorMinorPatch }}
       semver: ${{ steps.identity.outputs.semver }}
       package_version: ${{ steps.identity.outputs.package_version }}
     steps:
@@ -97,21 +97,21 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Set up GitVersion
-        uses: gittools/actions/gitversion/setup@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/setup@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
-          versionSpec: 6.8.x
+          versionSpec: 7.0.x
           preferLatestVersion: true
 
       - name: Calculate version
         id: gitversion
-        uses: gittools/actions/gitversion/execute@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/execute@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
           configFilePath: GitVersion.yml
           overrideConfig: |
-            update-build-number=false
+            output.update-build-number=false
 
       - name: Set up Python for artifact verification
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -122,8 +122,8 @@ jobs:
         id: identity
         env:
           BUILD_REF: ${{ github.ref }}
-          SEMVER: ${{ steps.gitversion.outputs.SemVer }}
-          MAJOR_MINOR_PATCH: ${{ steps.gitversion.outputs.MajorMinorPatch }}
+          SEMVER: ${{ steps.gitversion.outputs.semVer }}
+          MAJOR_MINOR_PATCH: ${{ steps.gitversion.outputs.majorMinorPatch }}
         run: python3 python/scripts/select_build_version.py >> "$GITHUB_OUTPUT"
 
       - name: Install uv

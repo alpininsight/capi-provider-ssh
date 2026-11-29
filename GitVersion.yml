@@ -1,70 +1,90 @@
-# GitVersion 6.8 Configuration
-# See: https://gitversion.net/docs/reference/configuration
-mode: ManualDeployment
-tag-prefix: '[vV]?'
-next-version: 0.1.0
-assembly-versioning-scheme: MajorMinorPatch
-commit-message-incrementing: Enabled
-major-version-bump-message: '(\+semver:\s?(breaking|major))|^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\(.+\))?!:|BREAKING CHANGE:'
-minor-version-bump-message: '(\+semver:\s?(feature|minor))|^feat(\(.+\))?:'
-patch-version-bump-message: '(\+semver:\s?(fix|patch))|^(fix|perf)(\(.+\))?:'
-no-bump-message: '(\+semver:\s?(skip|none))|^(chore|docs|style|test|ci|build|revert)(\(.+\))?:'
-branches:
-  main:
-    regex: ^main$
-    mode: ManualDeployment
-    label: ''
-    increment: Patch
-    prevent-increment:
-      of-merged-branch: false
-    track-merge-target: false
-    is-release-branch: true
-    is-main-branch: true
-  develop:
-    regex: ^develop$
-    mode: ManualDeployment
-    label: alpha
-    increment: Minor
-    prevent-increment:
-      of-merged-branch: false
-    track-merge-target: true
-    is-release-branch: false
-    is-main-branch: false
-  feature:
-    regex: ^(feature|feat)[/-](?<BranchName>.+)
-    mode: ManualDeployment
-    label: alpha.{BranchName}
-    increment: Inherit
-    source-branches: ['develop', 'main']
-  hotfix:
-    regex: ^hotfix[/-]
-    mode: ManualDeployment
-    label: beta
-    increment: Patch
-    source-branches: ['main']
-  release:
-    regex: ^release[/-]
-    mode: ManualDeployment
-    label: rc
-    increment: None
-    source-branches: ['develop']
-  ci:
-    regex: ^ci[/-](?<BranchName>.+)
-    mode: ManualDeployment
-    label: ci.{BranchName}
-    increment: Inherit
-    source-branches: ['develop']
-  docs:
-    regex: ^docs[/-](?<BranchName>.+)
-    mode: ManualDeployment
-    label: docs.{BranchName}
-    increment: Inherit
-    source-branches: ['develop']
-  fix:
-    regex: ^fix[/-](?<BranchName>.+)
-    mode: ManualDeployment
-    label: fix.{BranchName}
-    increment: Inherit
-    source-branches: ['develop']
-  pull-request:
-    source-branches: ['main', 'develop', 'feature', 'hotfix', 'release', 'ci', 'docs', 'fix']
+# GitVersion 7 configuration
+# Nested layout from `gitversion config migrate` (GitVersion 7.0.1).
+# The migrator does not keep the previous comments.
+# mode remains ManualDeployment. Labels that interpolate {BranchName}
+# keep a (?<BranchName>...) named group in the branch regex.
+calculation:
+  branches:
+    main:
+      increment: Patch
+      is-main-branch: true
+      is-release-branch: true
+      label: ''
+      mode: ManualDeployment
+      prevent-increment:
+        of-merged-branch: false
+      regex: ^main$
+      track-merge-target: false
+    develop:
+      increment: Minor
+      is-main-branch: false
+      is-release-branch: false
+      label: alpha
+      mode: ManualDeployment
+      prevent-increment:
+        of-merged-branch: false
+      regex: ^develop$
+      track-merge-target: true
+    feature:
+      increment: Inherit
+      label: "alpha.{BranchName}"
+      mode: ManualDeployment
+      regex: "^(feature|feat)[/-](?<BranchName>.+)"
+      source-branches:
+        - develop
+        - main
+    hotfix:
+      increment: Patch
+      label: beta
+      mode: ManualDeployment
+      regex: "^hotfix[/-]"
+      source-branches:
+        - main
+    release:
+      increment: None
+      label: rc
+      mode: ManualDeployment
+      regex: "^release[/-]"
+      source-branches:
+        - develop
+    ci:
+      increment: Inherit
+      label: "ci.{BranchName}"
+      mode: ManualDeployment
+      regex: "^ci[/-](?<BranchName>.+)"
+      source-branches:
+        - develop
+    docs:
+      increment: Inherit
+      label: "docs.{BranchName}"
+      mode: ManualDeployment
+      regex: "^docs[/-](?<BranchName>.+)"
+      source-branches:
+        - develop
+    fix:
+      increment: Inherit
+      label: "fix.{BranchName}"
+      mode: ManualDeployment
+      regex: "^fix[/-](?<BranchName>.+)"
+      source-branches:
+        - develop
+    pull-request:
+      source-branches:
+        - main
+        - develop
+        - feature
+        - hotfix
+        - release
+        - ci
+        - docs
+        - fix
+  commit-message-incrementing: Enabled
+  major-version-bump-message: "(\\+semver:\\s?(breaking|major))|^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\(.+\\))?!:|BREAKING CHANGE:"
+  minor-version-bump-message: "(\\+semver:\\s?(feature|minor))|^feat(\\(.+\\))?:"
+  mode: ManualDeployment
+  next-version: 0.1.0
+  no-bump-message: "(\\+semver:\\s?(skip|none))|^(chore|docs|style|test|ci|build|revert)(\\(.+\\))?:"
+  patch-version-bump-message: "(\\+semver:\\s?(fix|patch))|^(fix|perf)(\\(.+\\))?:"
+  tag-prefix: "[vV]?"
+output:
+  assembly-versioning-scheme: MajorMinorPatch
