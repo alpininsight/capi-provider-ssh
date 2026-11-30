@@ -1,0 +1,20 @@
+# Throwaway probe for alpininsight/.github-private#1129.
+# SHA-pins the reusable at that PR head so a caller run can show
+# the central allowlist is loaded from job.workflow_sha.
+name: Commit identity policy probe
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  commit-identity-policy:
+    permissions:
+      contents: read
+    uses: alpininsight/.github-private/.github/workflows/commit-identity-policy-reusable.yml@ad59ddbf5b490470842b9ef2b1cb192a672eeb9d
+    with:
+      runner_profile: cluster
