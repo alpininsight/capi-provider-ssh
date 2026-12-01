@@ -18,7 +18,7 @@ The exact check names and active rules are described in
 `develop` to `main` and use a merge commit, preserving the release branch history.
 
 The existing [release workflow](../.github/workflows/release.yml) uses GitVersion
-6.8.x and creates a GitHub release from `main`; the [container workflow](../.github/workflows/container-build-python.yml)
+7.0.x and creates a GitHub release from `main`; the [container workflow](../.github/workflows/container-build-python.yml)
 publishes separately. Release metadata alone does not prove that a compatible
 image or a `clusterctl` provider-components bundle exists. The current repository
 does not ship a complete versioned `clusterctl` installation bundle.
