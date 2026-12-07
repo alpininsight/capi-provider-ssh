@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No user-facing Conventional Commit entries.
+### Documentation
 
+- **changelog:** Record the provider v0.4.10 release
+
+
+### Miscellaneous
+
+- Sync develop for the v0.4.10 changelog
 
 ## [0.4.10](https://github.com/alpininsight/capi-provider-ssh/releases/tag/v0.4.10) - 2026-11-28
 
