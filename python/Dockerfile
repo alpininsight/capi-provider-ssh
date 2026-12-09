@@ -9,7 +9,7 @@ FROM python:3.14-slim-trixie@sha256:9aaa474097d094040649f2162a627c0049b408f52138
 # above stay the same, so the step does not run on every build. When Trivy
 # reports a Debian package with status "fixed", move the date below: that runs
 # the step again.
-ARG DEBIAN_FIXES_AS_OF=2026-11-26
+ARG DEBIAN_FIXES_AS_OF=2026-12-08
 RUN echo "Debian fixes as of ${DEBIAN_FIXES_AS_OF}" && \
     apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && \

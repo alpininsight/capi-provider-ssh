@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### CI/CD
+
+- **gitversion:** Migrate GitVersion.yml to the nested v7 layout
+
+### Documentation
+
+- **changelog:** Record the provider v0.4.10 release
+
+
+### Miscellaneous
+
+- Sync develop for the v0.4.10 changelog
+
+## [0.4.10](https://github.com/alpininsight/capi-provider-ssh/releases/tag/v0.4.10) - 2026-11-28
+
+Source: [v0.4.10](https://github.com/alpininsight/capi-provider-ssh/tree/9f36a58fa207382a1e8131e8355387e729d713a8)
+
 ### Bug Fixes
 
 - **security:** Update runtime fixes and bound prerequisite downloads

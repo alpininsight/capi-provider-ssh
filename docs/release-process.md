@@ -17,10 +17,16 @@ The exact check names and active rules are described in
 [CI routing and merge acceptance](ci-governance.md). Release PRs go from
 `develop` to `main` and use a merge commit, preserving the release branch history.
 
-The existing [release workflow](../.github/workflows/release.yml) uses GitVersion
-6.8.x and creates a GitHub release from `main`; the [container workflow](../.github/workflows/container-build-python.yml)
-publishes separately. Release metadata alone does not prove that a compatible
-image or a `clusterctl` provider-components bundle exists. The current repository
+The [release workflow](../.github/workflows/release.yml) uses GitVersion
+7.0.1 and creates a GitHub release from `main`. The [container workflow](../.github/workflows/container-build-python.yml)
+uses the same version tool and publishes separately. Both workflows derive a
+temporary v7 configuration from the tracked `GitVersion.yml`. Keep that file
+in the flat v6 format for v6 consumers until their upgrade is coordinated.
+When changing the version tool or policy, compare the selected image and
+Python package versions on the same source commit across both tool versions.
+Check both stable and prerelease branch histories.
+
+Verify the image and any `clusterctl` provider-components bundle separately. The current repository
 does not ship a complete versioned `clusterctl` installation bundle.
 
 The release and container workflows can finish in either order. An existing Git
