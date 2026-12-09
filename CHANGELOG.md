@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### CI/CD
+
+- **gitversion:** Migrate GitVersion.yml to the nested v7 layout
+
 ### Documentation
 
 - **changelog:** Record the provider v0.4.10 release
