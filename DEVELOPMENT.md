@@ -11,7 +11,7 @@ changes. See [CONTRIBUTING.md](CONTRIBUTING.md) for the PR and DCO requirements.
 | Formatting and hooks | Locked Ruff; pre-commit 4.6.2 as used by CI |
 | Manifest rendering | kubectl with Kustomize support; CI adds kubeconform |
 | Full CAPI lifecycle | Docker, Kind 0.33.0, kubectl 1.34.11, curl and uv |
-| Release version validation | GitVersion 6.8.x through the release workflow |
+| Release version validation | GitVersion 7.0.1 in the public jobs, using a temporary configuration derived from the tracked v6 source |
 
 Python dependencies are locked in [python/uv.lock](python/uv.lock).
 The Kind lane pins upstream assets in

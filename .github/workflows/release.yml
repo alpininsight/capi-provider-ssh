@@ -36,26 +36,28 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Set up GitVersion
-        uses: gittools/actions/gitversion/setup@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/setup@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
-          versionSpec: 6.8.x
-          preferLatestVersion: true
+          versionSpec: 7.0.1
+
+      - name: Derive GitVersion 7 configuration
+        run: dotnet-gitversion config migrate --config GitVersion.yml --output "$RUNNER_TEMP/capi-gitversion-v7.yml"
 
       - name: Calculate version
         id: gitversion
-        uses: gittools/actions/gitversion/execute@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/execute@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
-          configFilePath: GitVersion.yml
+          configFilePath: ${{ runner.temp }}/capi-gitversion-v7.yml
           overrideConfig: |
-            update-build-number=false
+            output.update-build-number=false
 
       - name: Validate version metadata
         id: version
         env:
-          VERSION: ${{ steps.gitversion.outputs.MajorMinorPatch }}
+          VERSION: ${{ steps.gitversion.outputs.majorMinorPatch }}
         run: |
           set -euo pipefail
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -103,8 +105,8 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.version.outputs.tag }}
           RELEASED: ${{ steps.release_state.outputs.released }}
-          SEMVER: ${{ steps.gitversion.outputs.SemVer }}
-          FULL_SEMVER: ${{ steps.gitversion.outputs.FullSemVer }}
+          SEMVER: ${{ steps.gitversion.outputs.semVer }}
+          FULL_SEMVER: ${{ steps.gitversion.outputs.fullSemVer }}
         run: |
           {
             echo "## GitVersion Release"

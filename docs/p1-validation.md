@@ -60,7 +60,7 @@ The final candidate's CI artifacts remain the authoritative commit-specific reco
 | Inventory claim could survive a crash before Machine allocation persisted | Recover only the same Machine UID claim; test deletion at that exact persistence boundary |
 | Test cleanup could hide provider failures | Never strip finalizers in fixtures; preserve keys/ownership until normal cleanup succeeds |
 | Upstream aggregated RBAC conflicted under server-side apply | Omit controller-owned aggregated `rules`; validate the actual upgrade path without force-conflicts |
-| Version config parsed only after merge, using differing GitVersion majors | Use GitVersion 6.8.x for PR version validation, image publication and release |
+| Different public and central publisher versions produced different artifact identities for the same SHA | Use the tracked GitVersion policy as the single source and compare selected image and Python versions for the same SHA before a tool or configuration migration |
 | A Python base-image upgrade left the old minor version in the installer-cleanup path | Resolve the standard-library path through `sysconfig`; test that both shipped interpreters cannot import `pip` or `ensurepip` |
 | Dependency PRs still showed green checks from before the P1 test expansion | Update older branches before assessing the new API integration and provider-failover results |
 | A runtime minor upgrade did not update the unit-test interpreter | Keep Python 3.13 and 3.14 in the quality matrix, exercise the actual image in Kind and give each matrix job unique artifact names |
