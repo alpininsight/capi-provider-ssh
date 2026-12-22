@@ -1,4 +1,4 @@
-FROM python:3.14-slim-trixie@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f AS base
+FROM python:3.14-slim-trixie@sha256:ad4308641c214dd1e98c87ff6cc8e1454c4510d75a2ca9ad6669ae86e5dd558a AS base
 
 # Take every fix Debian serves for the packages the base image ships. The
 # pinned Trixie base lags behind trixie-security: on 2026-11-26 it still
@@ -9,7 +9,7 @@ FROM python:3.14-slim-trixie@sha256:9aaa474097d094040649f2162a627c0049b408f52138
 # above stay the same, so the step does not run on every build. When Trivy
 # reports a Debian package with status "fixed", move the date below: that runs
 # the step again.
-ARG DEBIAN_FIXES_AS_OF=2026-12-08
+ARG DEBIAN_FIXES_AS_OF=2026-12-19
 RUN echo "Debian fixes as of ${DEBIAN_FIXES_AS_OF}" && \
     apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && \
