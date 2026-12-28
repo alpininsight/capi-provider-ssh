@@ -1,4 +1,4 @@
-FROM python:3.14-slim-trixie@sha256:ad4308641c214dd1e98c87ff6cc8e1454c4510d75a2ca9ad6669ae86e5dd558a AS base
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS base
 
 # Take every fix Debian serves for the packages the base image ships. The
 # pinned Trixie base lags behind trixie-security: on 2026-11-26 it still
