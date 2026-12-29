@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- **security:** Bump python:3.14-slim-trixie digest for CVE-2026-150246
+
+
+### Miscellaneous
+
+- Reconcile main into develop (v0.4.11)
+
+## [0.4.11](https://github.com/alpininsight/capi-provider-ssh/releases/tag/v0.4.11) - 2026-12-09
+
+Source: [v0.4.11](https://github.com/alpininsight/capi-provider-ssh/tree/34fcd962f995dc5e05692a23479393b3eef44a02)
+
 ### CI/CD
 
 - **gitversion:** Migrate GitVersion.yml to the nested v7 layout
